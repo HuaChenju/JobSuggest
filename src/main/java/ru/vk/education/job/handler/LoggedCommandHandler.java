@@ -1,7 +1,7 @@
 package ru.vk.education.job.handler;
 
-import ru.vk.education.job.FileService;
-import ru.vk.education.job.UserInput;
+import ru.vk.education.job.cli.FileService;
+import ru.vk.education.job.cli.UserInput;
 
 public class LoggedCommandHandler implements Handler {
     private final Handler delegate;

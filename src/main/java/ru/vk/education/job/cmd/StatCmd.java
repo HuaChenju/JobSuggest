@@ -1,8 +1,8 @@
 package ru.vk.education.job.cmd;
 
-import ru.vk.education.job.Statistice;
-import ru.vk.education.job.job.Job;
-import ru.vk.education.job.user.User;
+import ru.vk.education.job.service.Statistice;
+import ru.vk.education.job.domain.Job;
+import ru.vk.education.job.domain.User;
 
 public class StatCmd implements Command<Void> {
     Statistice statistice;
@@ -28,6 +28,7 @@ public class StatCmd implements Command<Void> {
     }
 
     private void executeExp(int required) {
+
         statistice.statExp(required).stream().map(Job::printJob).sorted().forEach(System.out::println);
     }
 

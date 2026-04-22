@@ -1,7 +1,7 @@
 package ru.vk.education.job.cmd;
 
-import ru.vk.education.job.match.MatchService;
-import ru.vk.education.job.job.Job;
+import ru.vk.education.job.service.MatchService;
+import ru.vk.education.job.domain.Job;
 
 import java.util.List;
 

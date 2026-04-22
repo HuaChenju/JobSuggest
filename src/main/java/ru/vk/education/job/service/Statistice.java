@@ -1,14 +1,15 @@
-package ru.vk.education.job;
+package ru.vk.education.job.service;
 
-import ru.vk.education.job.job.Job;
-import ru.vk.education.job.job.JobService;
-import ru.vk.education.job.match.MatchService;
-import ru.vk.education.job.user.User;
-import ru.vk.education.job.user.UserService;
+import org.springframework.stereotype.Service;
+import ru.vk.education.job.domain.Job;
+import ru.vk.education.job.repository.JobService;
+import ru.vk.education.job.domain.User;
+import ru.vk.education.job.repository.UserService;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Service
 public class Statistice {
     private final UserService userService;
     private final JobService jobService;
@@ -21,7 +22,7 @@ public class Statistice {
     }
 
     public List<Job> statExp(int required) {
-        return jobService.getListJobs().stream().filter(x -> x.requiredExperience() >= required)
+        return jobService.getListJobs().stream().filter(x -> x.getExp() >= required)
                .toList();
     }
 

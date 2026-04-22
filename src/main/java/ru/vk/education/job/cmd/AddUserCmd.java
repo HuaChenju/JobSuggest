@@ -1,15 +1,18 @@
 package ru.vk.education.job.cmd;
 
-import ru.vk.education.job.user.User;
-import ru.vk.education.job.user.UserService;
+import ru.vk.education.job.service.MatchService;
+import ru.vk.education.job.domain.User;
+import ru.vk.education.job.repository.UserService;
 
 import java.util.Arrays;
 import java.util.HashSet;
 
 public class AddUserCmd implements Command<User> {
     private  final UserService userService;
-    public AddUserCmd(UserService userService) {
+    private final MatchService matchService;
+    public AddUserCmd(UserService userService, MatchService matchService) {
         this.userService = userService;
+        this.matchService = matchService;
     }
 
 
@@ -23,7 +26,10 @@ public class AddUserCmd implements Command<User> {
         String name = parseName(str);
         double exp = parseExp(str);
         HashSet<String> skills = parseSkill(str);
-        return userService.createUser(name, skills, exp);
+        User user = userService.createUser(name, skills, exp);
+        matchService.getMatchForUser(name);
+
+        return user;
     }
 
     private String parseName(String[] str) {

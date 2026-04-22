@@ -1,31 +1,31 @@
-package ru.vk.education.job.match;
+package ru.vk.education.job.service;
 
-import ru.vk.education.job.job.Job;
-import ru.vk.education.job.job.JobService;
-import ru.vk.education.job.user.User;
-import ru.vk.education.job.user.UserService;
+import org.springframework.stereotype.Service;
+import ru.vk.education.job.domain.Job;
+import ru.vk.education.job.repository.JobService;
+import ru.vk.education.job.domain.User;
+import ru.vk.education.job.repository.UserService;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 
+
+@Service
 public class MatchService {
-    HashMap<String, List<Job>> mapJobs = new HashMap<>();
+    ConcurrentHashMap<String, List<Job>> mapJobs = new ConcurrentHashMap<>();
     JobService jobService;
     UserService userService;
     SkillBasedMatching skillBasedMatching;
 
-    public MatchService(JobService jobService,  SkillBasedMatching skillBasedMatching, UserService userService) {
+    public MatchService(JobService jobService, SkillBasedMatching skillBasedMatching, UserService userService) {
         this.jobService = jobService;
         this.skillBasedMatching = skillBasedMatching;
         this.userService = userService;
     }
 
     public List<Job> getMatchForUser(String name) {
-        if (mapJobs.containsKey(name)) {
-            return mapJobs.get(name);
-        }
         User user = userService.getUser(name);
         List<Job> jobList = new ArrayList<>();
 
@@ -34,15 +34,18 @@ public class MatchService {
                 jobList.add(job);
             }
         }
+
         jobList.sort(
                 Comparator.comparingDouble((Job j) -> skillBasedMatching.match(user, j))
                         .reversed()
         );
 
-        mapJobs.put(name, jobList);
         return jobList;
     }
 
+    public ConcurrentHashMap<String, List<Job>> getMapJobs() {
+        return mapJobs;
+    }
 
 
 }

@@ -1,9 +1,13 @@
-package ru.vk.education.job.user;
+package ru.vk.education.job.repository;
+
+import org.springframework.stereotype.Service;
+import ru.vk.education.job.domain.User;
 
 import java.util.*;
-
+import java.util.concurrent.ConcurrentHashMap;
+@Service
 public class UserService {
-    private final Map<String, User> userByName = new HashMap<>();
+    private final ConcurrentHashMap<String, User> userByName = new ConcurrentHashMap<>();
 
     public User createUser(String username, HashSet<String> skills, double experience) {
         User User = new User(username, skills, experience);

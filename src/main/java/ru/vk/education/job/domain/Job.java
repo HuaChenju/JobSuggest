@@ -1,4 +1,4 @@
-package ru.vk.education.job.job;
+package ru.vk.education.job.domain;
 
 import java.util.HashSet;
 
@@ -20,6 +20,8 @@ public class Job {
         return title;
     }
 
+
+
     public String printJob() {
         return  title + " at " + company;
     }
@@ -28,8 +30,16 @@ public class Job {
         return tags.contains(skill);
     }
 
-    public double requiredExperience() {
+    public double getExp() {
         return exp;
+    }
+
+    public String getCompany() {
+        return company;
+    }
+
+    public HashSet<String> getTags() {
+        return tags;
     }
 
 }

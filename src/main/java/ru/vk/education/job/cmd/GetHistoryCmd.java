@@ -1,7 +1,6 @@
 package ru.vk.education.job.cmd;
 
-import ru.vk.education.job.FileService;
-import ru.vk.education.job.UserInput;
+import ru.vk.education.job.cli.FileService;
 
 public class GetHistoryCmd implements Command<Void> {
     private final FileService fileService;

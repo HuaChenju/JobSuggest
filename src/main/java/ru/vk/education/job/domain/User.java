@@ -1,6 +1,4 @@
-package ru.vk.education.job.user;
-
-import ru.vk.education.job.job.Job;
+package ru.vk.education.job.domain;
 
 import java.util.*;
 
@@ -23,6 +21,10 @@ public class User {
         return name;
     }
 
+    public Double getExp() {
+        return exp;
+    }
+
 
      public List<String> getSkills() {
         return skills.stream().toList();
@@ -36,6 +38,6 @@ public class User {
     }
 
     public boolean hasEnoughExperience(final Job job) {
-        return exp >= job.requiredExperience();
+        return exp >= job.getExp();
     }
 }

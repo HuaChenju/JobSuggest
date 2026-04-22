@@ -1,7 +1,11 @@
-package ru.vk.education.job.job;
+package ru.vk.education.job.repository;
+
+import org.springframework.stereotype.Service;
+import ru.vk.education.job.domain.Job;
 
 import java.util.*;
 
+@Service
 public class JobService {
     private final HashMap<String, Job> jobs = new LinkedHashMap<>();
 

@@ -1,8 +1,11 @@
-package ru.vk.education.job.match;
+package ru.vk.education.job.service;
 
-import ru.vk.education.job.job.Job;
-import ru.vk.education.job.user.User;
+import org.springframework.stereotype.Component;
+import ru.vk.education.job.domain.Job;
+import ru.vk.education.job.domain.User;
 
+
+@Component
 public class SkillBasedMatching {
 
     public double match(User user, Job job) {
