@@ -2,7 +2,6 @@ package ru.vk.education.job.service;
 
 import ru.vk.education.job.domain.Job;
 import ru.vk.education.job.domain.User;
-import ru.vk.education.job.repository.UserService;
 
 import java.util.List;
 

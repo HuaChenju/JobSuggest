@@ -2,7 +2,7 @@ package ru.vk.education.job.web;
 
 import org.springframework.web.bind.annotation.*;
 import ru.vk.education.job.domain.User;
-import ru.vk.education.job.repository.UserService;
+import ru.vk.education.job.service.UserService;
 
 import java.util.HashSet;
 import java.util.List;

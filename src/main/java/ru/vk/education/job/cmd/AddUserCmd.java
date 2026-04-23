@@ -2,7 +2,7 @@ package ru.vk.education.job.cmd;
 
 import ru.vk.education.job.service.MatchService;
 import ru.vk.education.job.domain.User;
-import ru.vk.education.job.repository.UserService;
+import ru.vk.education.job.service.UserService;
 
 import java.util.Arrays;
 import java.util.HashSet;

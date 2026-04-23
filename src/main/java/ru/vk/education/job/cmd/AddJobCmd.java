@@ -1,7 +1,7 @@
 package ru.vk.education.job.cmd;
 
 import ru.vk.education.job.domain.Job;
-import ru.vk.education.job.repository.JobService;
+import ru.vk.education.job.service.JobService;
 
 import java.util.Arrays;
 import java.util.HashSet;

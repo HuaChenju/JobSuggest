@@ -1,7 +1,7 @@
 package ru.vk.education.job.cmd;
 
 
-import ru.vk.education.job.repository.UserService;
+import ru.vk.education.job.service.UserService;
 
 public class UserListCmd implements Command<Void> {
     private final UserService userService;

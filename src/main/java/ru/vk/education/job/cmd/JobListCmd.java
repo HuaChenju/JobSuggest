@@ -1,6 +1,6 @@
 package ru.vk.education.job.cmd;
 
-import ru.vk.education.job.repository.JobService;
+import ru.vk.education.job.service.JobService;
 
 
 public class JobListCmd implements Command<Void> {

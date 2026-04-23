@@ -1,15 +1,13 @@
 package ru.vk.education.job.repository;
 
-import org.springframework.stereotype.Service;
 import ru.vk.education.job.domain.Job;
 
 import java.util.*;
 
-@Service
-public class JobService {
+public class JobRepository {
     private final HashMap<String, Job> jobs = new LinkedHashMap<>();
 
-    public Job addJob(String title, double exp, HashSet<String> tags, String company) {
+    public Job addJobToRepo(String title, double exp, HashSet<String> tags, String company) {
         if (jobs.containsKey(title)) {
             return jobs.get(title);
         }
@@ -18,7 +16,11 @@ public class JobService {
         return job;
     }
 
-    public List<Job> getListJobs() {
+    public Job getJobByTitle(String title) {
+        return jobs.get(title);
+    }
+
+    public List<Job> getAllJobs() {
         return new ArrayList<>(jobs.values());
     }
 }

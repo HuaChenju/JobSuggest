@@ -2,9 +2,7 @@ package ru.vk.education.job.service;
 
 import org.springframework.stereotype.Service;
 import ru.vk.education.job.domain.Job;
-import ru.vk.education.job.repository.JobService;
 import ru.vk.education.job.domain.User;
-import ru.vk.education.job.repository.UserService;
 
 import java.util.*;
 import java.util.stream.Collectors;

@@ -4,7 +4,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import ru.vk.education.job.domain.Job;
 import ru.vk.education.job.domain.User;
-import ru.vk.education.job.repository.UserService;
 
 import java.util.List;
 
