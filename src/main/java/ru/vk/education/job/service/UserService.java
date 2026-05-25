@@ -17,7 +17,7 @@ public class UserService {
 
     public User createUser(String username, HashSet<String> skills, double experience) {
 
-        return userRepository.createUserInRepo(username, skills, experience);
+        return userRepository.saveUser(username, skills, experience);
     }
 
     public List<User> list() {
