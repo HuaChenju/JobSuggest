@@ -5,7 +5,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import ru.vk.education.job.domain.Job;
-import ru.vk.education.job.domain.User;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

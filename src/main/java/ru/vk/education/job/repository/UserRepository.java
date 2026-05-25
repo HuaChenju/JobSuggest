@@ -11,11 +11,7 @@ import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
 
-// public User createUserInRepo(String username, HashSet<String> skills, double experience)
-//public List<User> getAllUsers()
- // public User getUserByName(String username)
 
 @Repository
 public class UserRepository {
@@ -39,8 +35,7 @@ public class UserRepository {
 
     public User getUserByName(String name) {
         String sql = "SELECT * FROM users WHERE name = ?";
-        User user = jdbcTemplate.queryForObject(sql, new UserMapper(), name);
-        return user;
+        return jdbcTemplate.queryForObject(sql, new UserMapper(), name);
     }
 
     private static class UserMapper implements RowMapper<User> {
@@ -51,14 +46,12 @@ public class UserRepository {
             double exp = rs.getDouble("exp");
             HashSet<String> skillSet = new HashSet<>(Arrays.asList(skills.split(",")));
 
-            User user = new User(name, skillSet, exp);
-            return user;
+            return new User(name, skillSet, exp);
         }
     }
 
     public List<User> getAllUsers() {
         String sql = "SELECT * FROM users";
-        List<User> users = jdbcTemplate.query(sql, new UserMapper());
-        return users;
+        return jdbcTemplate.query(sql, new UserMapper());
     }
 }
