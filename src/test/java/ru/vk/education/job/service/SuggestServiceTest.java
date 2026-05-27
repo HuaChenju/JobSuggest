@@ -15,7 +15,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.times;
 
 @ExtendWith(MockitoExtension.class)
 class SuggestServiceTest {
@@ -79,9 +78,7 @@ class SuggestServiceTest {
     void userNotFoundTest() {
         when(userService.getUser("Masha")).thenThrow(new EmptyResultDataAccessException(1));
 
-        assertThrows(EmptyResultDataAccessException.class, () -> {
-            matchService.getMatchForUser("Masha");
-        });
+        assertThrows(EmptyResultDataAccessException.class, () -> matchService.getMatchForUser("Masha"));
     }
 
     @Test
