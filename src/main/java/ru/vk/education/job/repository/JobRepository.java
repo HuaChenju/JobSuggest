@@ -52,4 +52,10 @@ public class JobRepository {
             return new Job(title, exp, tag, company);
         }
     }
+
+    public void deleteAll() {
+        String sql = "DELETE FROM jobs";
+        jdbcTemplate.update(sql);
+    }
+
 }

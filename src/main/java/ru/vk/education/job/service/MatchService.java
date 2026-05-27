@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class MatchService {
-    ConcurrentHashMap<String, List<Job>> mapJobs = new ConcurrentHashMap<>();
+    //ConcurrentHashMap<String, List<Job>> mapJobs = new ConcurrentHashMap<>();
     JobService jobService;
     UserService userService;
     SkillBasedMatching skillBasedMatching;
@@ -41,9 +41,9 @@ public class MatchService {
         return jobList;
     }
 
-    public ConcurrentHashMap<String, List<Job>> getMapJobs() {
-        return mapJobs;
-    }
+    //public ConcurrentHashMap<String, List<Job>> getMapJobs() {
+      //  return mapJobs;
+    //}
 
 
 }

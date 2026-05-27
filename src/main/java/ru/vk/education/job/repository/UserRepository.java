@@ -54,4 +54,9 @@ public class UserRepository {
         String sql = "SELECT * FROM users";
         return jdbcTemplate.query(sql, new UserMapper());
     }
+
+    public void deleteAll() {
+        String sql = "DELETE FROM users";
+        jdbcTemplate.update(sql);
+    }
 }
